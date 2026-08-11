@@ -4,9 +4,108 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ChronoBound</title>
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <h1>ChronoBound</h1>
-  <p>GitHub access verified by Codex.</p>
+  <main class="app-shell">
+    <section id="setup" class="setup-view" aria-labelledby="game-title">
+      <div class="setup-copy">
+        <p class="eyebrow">450 CE survival simulation</p>
+        <h1 id="game-title">ChronoBound</h1>
+        <p>
+          You begin at age 15 with modern clothes, no identity, no money, and no guarantee
+          that anyone nearby will understand you. The world does not owe you a story.
+        </p>
+      </div>
+
+      <form id="setup-form" class="setup-panel">
+        <label>
+          Difficulty
+          <select id="difficulty" name="difficulty">
+            <option value="Story">Story</option>
+            <option value="Standard" selected>Standard</option>
+            <option value="Hard">Hard</option>
+            <option value="Brutal">Brutal</option>
+          </select>
+        </label>
+
+        <label>
+          UI Locale
+          <select id="locale" name="locale">
+            <option value="en" selected>English</option>
+            <option value="es">Espanol</option>
+          </select>
+        </label>
+
+        <label>
+          Life Seed
+          <input id="seed" name="seed" maxlength="28" autocomplete="off" placeholder="Random if empty">
+        </label>
+
+        <button type="submit" class="primary-action">Begin Life</button>
+      </form>
+    </section>
+
+    <section id="game" class="game-view hidden" aria-live="polite">
+      <header class="top-bar">
+        <div>
+          <p class="eyebrow">Life <span id="life-id"></span></p>
+          <h2 id="location-title">Unknown place</h2>
+        </div>
+        <div class="top-actions">
+          <button id="new-life-button" type="button">New Life</button>
+          <button id="save-button" type="button">Save</button>
+        </div>
+      </header>
+
+      <section class="world-band">
+        <canvas id="scene-canvas" width="1280" height="560" aria-label="Current landscape"></canvas>
+        <div class="world-overlay">
+          <span id="date-line"></span>
+          <span id="weather-line"></span>
+        </div>
+      </section>
+
+      <section class="dashboard">
+        <aside class="state-panel">
+          <div class="panel-heading">
+            <h3>Condition</h3>
+            <span id="status-pill">Alive</span>
+          </div>
+          <div id="meters" class="meters"></div>
+
+          <h3>Inventory</h3>
+          <ul id="inventory-list" class="plain-list"></ul>
+
+          <h3>Known World</h3>
+          <dl id="known-world" class="fact-list"></dl>
+        </aside>
+
+        <section class="play-panel">
+          <article id="narrative" class="narrative"></article>
+
+          <div class="freeform-row">
+            <input id="freeform-input" placeholder="Try something in your own words">
+            <button id="freeform-button" type="button">Act</button>
+          </div>
+
+          <div id="actions" class="action-grid"></div>
+        </section>
+
+        <aside class="chronicle-panel">
+          <div class="tabs" role="tablist" aria-label="Life records">
+            <button class="tab active" data-tab="assess" role="tab" type="button">Assess</button>
+            <button class="tab" data-tab="chronicle" role="tab" type="button">Chronicle</button>
+            <button class="tab" data-tab="log" role="tab" type="button">Log</button>
+          </div>
+          <div id="assess-tab" class="tab-content"></div>
+          <ol id="chronicle-tab" class="tab-content hidden record-list"></ol>
+          <ol id="log-tab" class="tab-content hidden record-list compact"></ol>
+        </aside>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>
